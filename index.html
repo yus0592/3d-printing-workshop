@@ -114,7 +114,6 @@ footer h2{font-size:1.4rem}
 .case-options button{width:100%;text-align:left}
 .case-options button[data-tried]{border-color:#a65a43}
 .orientation-controls{margin:.65rem 0}
-.duration-list{padding-left:1.4rem}
 @media(max-width:760px){.activity-shell{grid-template-columns:1fr}}
 @media(max-width:650px){.operator-example{grid-template-columns:1fr}}
 @keyframes unit-arrive{
@@ -130,11 +129,23 @@ footer h2{font-size:1.4rem}
   .state-emphasis{animation:state-emphasis 380ms ease-out}
   button,nav a{transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease}
 }
+:root{--sky:#7EC8EA;--brick:#BC5F4F;--orange:#FF9900;--blue-tint:#eef8fc;--orange-tint:#fff0d6;--bg:#f7fafc;--line:#afc5d1;--text:#182d3a;--muted:#465b68;--mint:#853e32;--gold:var(--orange)}
+.course-bar{border-bottom-color:var(--brick)}
+.feature-grid article{border-top-color:var(--brick)}
+.course-progress{background:var(--blue-tint);padding-inline:1rem}
+.course-progress progress,.mission progress,#quiz-progress,.virtual-panel progress{accent-color:var(--brick)}
+.lab-nav{background:var(--sky)}
+.lab-nav button{color:var(--text)}
+button:hover,[aria-pressed=true],.lab-nav button:hover,.lab-nav [aria-pressed=true],fieldset label:has(input:checked){background:var(--orange-tint);border-color:var(--brick)}
+.material-group>summary,.lab-body .virtual-panel,.activity-status,#quiz-nav button[data-done=true]:not([aria-pressed=true]),.mission-options button[data-state=correct]{background:var(--blue-tint);color:var(--text)}
+.activity-status,.mission-options button[data-state=correct]{border-color:#438aa8}
+.material-group[open]>summary{background:var(--mint);color:white}
+.safety,.case-options button[data-tried],.mission-options button[data-state=retry]{border-color:var(--brick)}
 </style>
 <header id="top">
   <div class="course-bar">
     <a class="course-name" href="#top">高職機械群｜3D 列印</a>
-    <nav aria-label="課程章節"><a href="#opening-video">開場影片</a><a href="#families">七大製程</a><a href="#operations">操作實驗室</a><a href="#diagnosis">故障診斷</a><a href="#orientation">列印方向</a><a href="#missions">工坊挑戰</a><a href="#quiz">課末測驗</a></nav>
+    <nav aria-label="課程章節"><a href="#opening-video">開場影片</a><a href="#families">七大製程</a><a href="#operations">操作實驗室</a><a href="#diagnosis">故障診斷</a><a href="#orientation">列印方向</a><a href="#missions">工坊挑戰</a><a href="#quiz">課末測驗</a><a href="#review">課後複習</a></nav>
   </div>
   <div class="hero">
     <div><h1>3D 列印七大製程</h1>
@@ -160,13 +171,6 @@ footer h2{font-size:1.4rem}
       <a href="https://youtu.be/cQG75f3OHcI" target="_blank" rel="noopener noreferrer">在 YouTube 觀看（另開分頁）</a>
     </div>
   </div>
-  <details class="card" style="margin-top:1rem">
-    <summary>90 分鐘課程安排</summary>
-    <ol class="duration-list">
-      <li>開場影片與提問 · 5 分鐘</li><li>七大製程 · 10 分鐘</li><li>操作實驗室 · 20 分鐘</li>
-      <li>故障診斷站 · 20 分鐘</li><li>列印方向小實驗 · 15 分鐘</li><li>工坊挑戰 · 8 分鐘</li><li>課末測驗 · 12 分鐘</li>
-    </ol>
-  </details>
 </section>
 <section id="families">
   <h2>七大製程</h2>
@@ -344,6 +348,19 @@ footer h2{font-size:1.4rem}
     <div class="buttons quiz-actions"><button id="quiz-prev" type="button">上一題</button><button id="quiz-next" type="button">下一題</button><button type="submit">提交並看解析</button><button type="reset">重新作答</button></div>
     <p class="result" id="score" role="status" tabindex="-1"></p>
   </form>
+  <a class="primary" id="review-after-quiz" href="#review" hidden>前往課後複習</a>
+</section>
+<section id="review" hidden>
+  <h2>課後複習</h2>
+  <div class="opening-player">
+    <template id="review-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLrqX4OORfufFp2a-zuIuJ6ITlKRUvl5iC" title="課後複習 YouTube 播放清單" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </template>
+    <p id="review-note">請使用下方連結觀看課後複習影片。</p>
+    <div class="opening-links">
+      <a href="https://www.youtube.com/playlist?list=PLrqX4OORfufFp2a-zuIuJ6ITlKRUvl5iC" target="_blank" rel="noopener noreferrer">在 YouTube 開啟播放清單（另開分頁）</a>
+    </div>
+  </div>
 </section>
 </main>
 <footer>
@@ -365,15 +382,17 @@ const courseUnits = [
   ['diagnosis','故障診斷站','完成診斷，前往列印方向實驗'],
   ['orientation','列印方向小實驗','完成實驗，前往工坊挑戰'],
   ['missions','工坊挑戰','完成挑戰，前往課末測驗'],
-  ['quiz','課末測驗']
+  ['quiz','課末測驗'],
+  ['review','課後複習']
 ];
+const requiredUnitCount=courseUnits.length-1;
 const progressKey='printing-workshop:units:v2';
 let completedUnits=0;
 try {
   const current=localStorage.getItem(progressKey);
   const old=Number(localStorage.getItem('printing-workshop:units:v1'));
   const saved=current===null && Number.isInteger(old) && old>=0 && old<=5 ? Math.min(old,3) : Number(current);
-  if (Number.isInteger(saved) && saved>=0 && saved<=courseUnits.length) completedUnits=saved;
+  if (Number.isInteger(saved) && saved>=0 && saved<=requiredUnitCount) completedUnits=saved;
 } catch {}
 let activeUnit=0;
 const unlockedActions=new Map();
@@ -398,16 +417,17 @@ function animateState(element,className='unit-arrive'){
   void element.offsetWidth;
   element.classList.add(className);
 }
-function showOpening(show){
-  const frame=get('opening-frame');
+function showVideoEmbed(section,show){
+  const frame=get(section+'-frame');
+  const note=get(section+'-note');
   if(show && hosted && !frame){
-    const player=get('opening-embed').content.cloneNode(true);
-    player.querySelector('iframe').id='opening-frame';
-    openingNote.after(player);
-    openingNote.hidden=true;
+    const player=get(section+'-embed').content.cloneNode(true);
+    player.querySelector('iframe').id=section+'-frame';
+    note.after(player);
+    note.hidden=true;
   }else if(!show && frame){
     frame.remove();
-    openingNote.hidden=false;
+    note.hidden=false;
   }
 }
 function markUnitComplete(index){
@@ -417,7 +437,8 @@ function markUnitComplete(index){
 }
 function updateCourse(){
   get('course-progress').value=completedUnits;
-  get('course-progress-label').textContent='已完成 '+completedUnits+'／'+courseUnits.length+' 個單元';
+  get('course-progress-label').textContent='已完成 '+completedUnits+'／'+requiredUnitCount+' 個單元';
+  get('review-after-quiz').hidden=completedUnits<requiredUnitCount;
   courseUnits.forEach(([id],index)=>{
     get(id).hidden=activeUnit!==index;
     const next=get('complete-unit-'+index);
@@ -430,7 +451,8 @@ function updateCourse(){
     if(link.closest('.course-bar') && index===activeUnit) link.setAttribute('aria-current','step');
     else link.removeAttribute('aria-current');
   }
-  showOpening(activeUnit===0);
+  showVideoEmbed('opening',activeUnit===0);
+  showVideoEmbed('review',activeUnit===requiredUnitCount);
 }
 function openUnit(index,focus=false){
   if(index>completedUnits){
@@ -439,7 +461,9 @@ function openUnit(index,focus=false){
   }
   const changed=activeUnit!==index;
   activeUnit=index;
-  get('course-status').textContent='單元 '+(index+1)+'／'+courseUnits.length+' · '+courseUnits[index][1];
+  get('course-status').textContent=index===requiredUnitCount
+    ? '課程完成 · 課後複習'
+    : '單元 '+(index+1)+'／'+requiredUnitCount+' · '+courseUnits[index][1];
   updateCourse();
   if(changed) animateState(get(courseUnits[index][0]));
   if(focus){
@@ -1396,7 +1420,7 @@ test.addEventListener('submit',event=>{
   if(courseUnits[activeUnit][0]==='quiz'){
     markUnitComplete(activeUnit);
     updateCourse();
-    get('course-status').textContent='課程完成。可回看任一單元與測驗解析。';
+    get('course-status').textContent='課程完成。可查看測驗解析或前往課後複習。';
     score.textContent+=' 課程完成。';
   }
   animateState(score);
