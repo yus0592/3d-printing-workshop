@@ -148,6 +148,16 @@ button:hover,[aria-pressed=true],.lab-nav button:hover,.lab-nav [aria-pressed=tr
 .material-group[open]>summary{background:var(--mint);color:white}
 .safety,.case-options button[data-tried],.mission-options button[data-state=retry]{border-color:var(--brick)}
 .site-credit{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;padding-top:1rem;border-top:1px solid var(--line)}
+.share-dialog{box-sizing:border-box;width:min(48rem,calc(100% - 2rem));max-height:calc(100% - 2rem);overflow:auto;border:1px solid var(--line);border-radius:.75rem;background:var(--panel);color:var(--text);padding:clamp(1rem,4vw,2rem)}
+.share-dialog::backdrop{background:#182d3ab8}
+.share-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+.share-header h2{margin:0;padding:0;border:0}
+.share-content{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.25rem;align-items:start}
+.share-content img{display:block;width:100%;height:auto;max-width:15rem;margin-inline:auto}
+.share-content dl{margin:0}
+.share-content dt{font-weight:750;color:var(--mint)}
+.share-content dd{margin:0 0 .65rem;overflow-wrap:anywhere}
+@media(max-width:580px){.share-content{grid-template-columns:1fr}}
 </style>
 <header id="top">
   <div class="course-bar">
@@ -439,11 +449,31 @@ button:hover,[aria-pressed=true],.lab-nav button:hover,.lab-nav [aria-pressed=tr
   </ul>
   <div class="site-credit">
     <strong>網頁製作與設計｜廖佑軒</strong>
-    <a class="primary" href="https://yus0592.github.io/">設計者個人網頁</a>
+    <div class="buttons">
+      <a class="primary" href="https://yus0592.github.io/">設計者個人網頁</a>
+      <button id="open-course-share" type="button" aria-haspopup="dialog" aria-controls="course-share">課程 QR Code</button>
+    </div>
   </div>
 </footer>
+<dialog class="share-dialog" id="course-share" aria-labelledby="course-share-title">
+  <div class="share-header">
+    <h2 id="course-share-title">分享課程</h2>
+    <form method="dialog"><button type="submit">關閉</button></form>
+  </div>
+  <div class="share-content">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAADC0lEQVR4nO1bS46jQAx1JUi9BGkOkKOQG8yZ+mZwlBxgJFhGAnnkX0G6ZxEmmaHT9d7CDV1YVIzlsp+rEtNm9IftOkRQcsAQDhjCAUM4YAgHDOGAIV7JEMlREfWN3KpIKRGNLgznXaa3EVB6giFaFgxydUnJBNWT+8aZjjoeWShMXoAhRg8AKTVHpl5Ee6mIWvESgUWQvaa3CVB6piG4ozmFENTTP3rTXYDS/oZoBwkPIiSj4PclMjz7TfcASv/dEJX/rSVHGIV++jm5aIeGUn5wzWThO31jQ9A6Y6QID59EPKAZaPfFf9MBSg97xAJziyy4Uy9ZPQCPKCVGHD1QSDzQOpQ7TSots5Tqc/ASFDGiCKX6msI3MsY3VqGlB/WnSZiJfaa3CVB63BAsAcD4yf7EbEKzB0shanWVOfJMmLyQPKKrJ7kN0dX6P48bMYpVoxzOkmSFUMbaxailaY4MNrDP9DYBSo/zEYnqqaKW9evPFfXNr4raTgbojd0lxiroS5j8+9cara4VljMoOaVXskJYCapUhAxg1SjFIwa6TRwyKVGvXQV5RDksNhGl9qLrwlwxjU1SYQMimGimJCvJl/9NByg97BEsXS0lJagd5hirWV0g5xE/4gompwKqz8lIiWXpMKFEhaYQlmAgjyjFIwbNGT6QEpFRmB8gjygtRpC1NKz0cOHNDXsOMaKoGEH5m+f+llQdeQNmrB/gLMvYi32WxaHX/VLCVNoWy0tF/G5bs4+c0umKvsYrftytcIqBfDtMdLWiOf6H3ALd8DI4Sw5+Miip4KVyh1xLD3hEcXuo2uCzvRhdgkdcIUaUdaaLNKOwTRI50bQu6G7T2wgoPfVMF0lfvB1mEXGgJ5NTT3jTNkBpz04X6b7rTEndJJoCMFRFOiwzXxP1jWyslF7HirWSkIEdM8UpJTn6u/ARy4FQ6pNsxN15encBSs+qPjmaGx8ObcRKAj6i0DNddMtHaMNjnV6i+ixhfwQF2G7qLOx+UolV47U+7gFKBhjCAUM4YAgHDOGAIRx/ZYjfOwCaXaioo/YAAAAASUVORK5CYII=" width="410" height="410" alt="掃描 QR Code 開啟 3D 列印七大製程課程">
+    <dl>
+      <dt>網頁主題</dt><dd>3D 列印七大製程</dd>
+      <dt>製作與設計</dt><dd>廖佑軒</dd>
+      <dt>適用對象</dt><dd>高職機械群學生</dd>
+      <dt>使用情境</dt><dd>課堂投影導入、3D 機台操作演練、故障診斷、課末測驗及課後複習。</dd>
+      <dt>課程網址</dt><dd><a href="https://yus0592.github.io/3d-printing-workshop/">https://yus0592.github.io/3d-printing-workshop/</a></dd>
+    </dl>
+  </div>
+</dialog>
 <script>
 const get = id => document.getElementById(id);
+get('open-course-share').onclick=()=>get('course-share').showModal();
 const courseUnits = [
   ['opening-video','開場影片','我已看完影片，前往七大製程'],
   ['families','七大製程','我已讀完，前往操作實驗室'],
